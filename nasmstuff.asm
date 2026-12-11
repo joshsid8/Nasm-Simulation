@@ -2,14 +2,20 @@
 section .bss
     inputBuffer: resb 100
     outputBuffer: resb 100
-    buffer1: resb 100
-    buffer2: resb 100
+    buffer1: resb gridSize
+    buffer2: resb gridSize
 
 section .data
     sizeMsg:  db "Input size is: "
     errorMsg: db "Invalid character: "
     tooBigMsg: db "Input should be smaller than 99 characters.", 10
     enter: db 10
+
+    width equ 10
+    height equ 6
+    stride equ width + 1 ; where +1 retains the newline
+    gridSize equ stride * height
+
 section .text
     global _start
 
@@ -18,7 +24,7 @@ _start:
     mov rax, 0
     mov rdi, 0 ; keyboard input
     mov rsi, inputBuffer
-    mov rdx, 100 ; max number of chars
+    mov rdx, 99 ; max number of chars
     syscall
 
     mov r8, rax ; save number of bytes read
@@ -63,7 +69,7 @@ _convert_ones:
 
     ; prints the input size message
     mov rax, 1
-    mov rdi, 1
+    mov rdi, 1 ; stdout
     mov rsi, sizeMsg
     mov rdx, 15
     syscall
